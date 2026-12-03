@@ -1,13 +1,13 @@
 <p align="center">
-  <img src="docs/hero.png" alt="CardKeep — never miss a billing or payment date again" width="100%">
+  <img src="docs/hero.png" alt="CardKeep — use the right card at the right time" width="100%">
 </p>
 
 <h1 align="center">CardKeep</h1>
 
 <p align="center">
-  <b>Never miss a billing or payment date again.</b><br>
-  CardKeep tracks when each credit card's bill generates and when it's due — and keeps the card details<br>
-  encrypted on your phone, revealed only with your fingerprint.
+  <b>Saves you from big, badly-timed expenses.</b><br>
+  CardKeep follows every credit card's billing cycle and tells you when a card's bill is about to generate —<br>
+  so you switch to another card and get the full interest-free period. Card details stay encrypted on your phone.
 </p>
 
 <p align="center">
@@ -29,13 +29,13 @@
 
 ## The problem
 
-With a few credit cards, every one has its own **statement (billing) date** and **payment due date**. Miss a due date and you pay interest and late fees. Swipe a card the day before its statement and you lose almost the whole interest-free period. Meanwhile the card details themselves end up scattered across notes apps and screenshots.
+Every credit card has its own **billing cycle**. Put a big purchase on a card the day before its bill generates and you have to pay it back within a couple of weeks. Put the same purchase on a card whose bill *just* generated and you get up to ~45 interest-free days. With a few cards, nobody remembers which is which — and a missed due date means interest and late fees on top.
 
 ## What CardKeep does
 
-- 📅 **Schedule** — every card sorted by its next payment, colour-coded: red within 3 days, yellow within 7, green after.
-- 🔔 **Reminders** — notifications before each payment due date and bill generation date, at a time you choose.
-- ⚠️ **"Don't use" warning** — flags a card in the week before its statement generates, so new spends land in the next cycle.
+- ⚠️ **Tells you which card *not* to use** — a card is flagged **Don't use** in the week before its bill generates, so you pick another card for big spends.
+- 📅 **Schedule** — every card's bill and payment dates in one place, sorted by what's due next and colour-coded: red within 3 days, yellow within 7, green after.
+- 🔔 **Reminders** — notifications before each bill generates and before each payment is due, at a time you choose.
 - 🔐 **Card details, encrypted** — number, CVV, PIN and expiry are sealed with AES-256-GCM using a key held in the Android Keystore.
 - 👆 **Fingerprint to reveal** — details stay masked until you confirm it's you; **Unlock all** opens every card for 60 seconds.
 - 📴 **Offline-first, no tracking** — no account, no servers, no analytics.

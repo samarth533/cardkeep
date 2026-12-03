@@ -58,7 +58,11 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.OffsetMapping
+import androidx.compose.ui.text.input.TransformedText
+import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -182,6 +186,7 @@ fun CardEditor(initial: Card?, onSave: (Card) -> Unit, onDelete: (() -> Unit)?, 
             )
             ModernField(
                 number, { v -> number = v.filter(Char::isDigit).take(19) }, "Card number", R.drawable.sym_password, KeyboardType.Number,
+                transformation = CardNumberTransformation,
                 fieldModifier = Modifier.focusRequester(fNumber), error = if (tried) errNumber else null,
             )
             ModernField(name, { name = it.take(40) }, "Card holder name", R.drawable.sym_person, KeyboardType.Text, placeholder = "As printed on the card")
@@ -189,7 +194,8 @@ fun CardEditor(initial: Card?, onSave: (Card) -> Unit, onDelete: (() -> Unit)?, 
                 // Narrow fields: no icons, short labels, so nothing gets cut off.
                 Box(Modifier.weight(1.15f)) {
                     ModernField(
-                        expiryText, { v -> expiry = v.filter(Char::isDigit).take(4) }, "Expiry", 0, KeyboardType.Number,
+                        expiry, { v -> expiry = v.filter(Char::isDigit).take(4) }, "Expiry", 0, KeyboardType.Number,
+                        transformation = ExpiryTransformation,
                         placeholder = "MM/YY", fieldModifier = Modifier.focusRequester(fExpiry), error = if (tried) errExpiry else null,
                     )
                 }
@@ -308,5 +314,34 @@ private fun CardPreview(card: Card, modifier: Modifier = Modifier) {
                 Text(card.expiry.ifBlank { "MM/YY" }, color = fg, fontSize = 14.sp, lineHeight = 17.sp, fontFamily = FontFamily.Monospace)
             }
         }
+    }
+}
+
+/**
+ * Shows "MMYY" as "MM/YY" without changing the value, so the cursor never jumps
+ * (rewriting the text itself put later digits in the wrong place).
+ */
+private object ExpiryTransformation : VisualTransformation {
+    override fun filter(text: AnnotatedString): TransformedText {
+        val d = text.text
+        val out = if (d.length > 2) d.take(2) + "/" + d.drop(2) else d
+        val map = object : OffsetMapping {
+            override fun originalToTransformed(offset: Int) = if (d.length > 2 && offset > 2) offset + 1 else offset
+            override fun transformedToOriginal(offset: Int) = if (offset <= 2) offset else (offset - 1).coerceAtMost(d.length)
+        }
+        return TransformedText(AnnotatedString(out), map)
+    }
+}
+
+/** Shows the card number in groups of four ("4111 1111 1111 1111") while the value stays digits only. */
+private object CardNumberTransformation : VisualTransformation {
+    override fun filter(text: AnnotatedString): TransformedText {
+        val d = text.text
+        val out = d.chunked(4).joinToString(" ")
+        val map = object : OffsetMapping {
+            override fun originalToTransformed(offset: Int) = (offset + (offset - 1).coerceAtLeast(0) / 4).coerceAtMost(out.length)
+            override fun transformedToOriginal(offset: Int) = (offset - offset / 5).coerceIn(0, d.length)
+        }
+        return TransformedText(AnnotatedString(out), map)
     }
 }

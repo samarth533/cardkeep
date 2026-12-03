@@ -129,7 +129,9 @@ class MainActivity : FragmentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         // No screenshots, screen recording, or preview in the recent-apps switcher.
-        window.setFlags(WindowManager.LayoutParams.FLAG_SECURE, WindowManager.LayoutParams.FLAG_SECURE)
+        if (!BuildConfig.DEMO) {
+            window.setFlags(WindowManager.LayoutParams.FLAG_SECURE, WindowManager.LayoutParams.FLAG_SECURE)
+        }
 
         gate = Gate(this)
         // Decide before the first frame, so a fresh install opens straight into the intro.
@@ -140,7 +142,7 @@ class MainActivity : FragmentActivity() {
         setContent {
             CardKeepTheme {
                 CompositionLocalProvider(LocalGate provides gate) {
-                    MainScreen(vm, gate.noScreenLock, startWithIntro)
+                    MainScreen(vm, gate.noScreenLock && !BuildConfig.DEMO, startWithIntro)
                 }
             }
         }

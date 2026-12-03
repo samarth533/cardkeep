@@ -842,8 +842,10 @@ private fun FloatingTabBar(
         Triple("Details", R.drawable.sym_credit_card, R.drawable.sym_credit_card_fill),
     )
     val pillAlpha by animateFloatAsState(if (settingsSelected) 0f else 1f, label = "pillAlpha")
+    // Generous padding around the bar so its soft shadow fades out inside these bounds
+    // (otherwise it's clipped into a faint rectangle with hard edges).
     Row(
-        modifier.padding(bottom = 14.dp),
+        modifier.padding(start = 32.dp, end = 32.dp, top = 32.dp, bottom = 14.dp),
         horizontalArrangement = Arrangement.spacedBy(10.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -2345,6 +2347,7 @@ internal fun ModernField(
     placeholder: String? = null, secret: Boolean = false, trailing: (@Composable () -> Unit)? = null,
     fieldModifier: Modifier = Modifier,
     error: String? = null,
+    transformation: VisualTransformation? = null,
 ) {
     val pal = LocalPalette.current
     OutlinedTextField(
@@ -2359,7 +2362,11 @@ internal fun ModernField(
         leadingIcon = if (icon != 0) ({ Icon(painterResource(icon), null, modifier = Modifier.size(18.dp)) }) else null,
         trailingIcon = trailing,
         singleLine = true,
-        visualTransformation = if (secret) PasswordVisualTransformation() else VisualTransformation.None,
+        visualTransformation = when {
+            secret -> PasswordVisualTransformation()
+            transformation != null -> transformation
+            else -> VisualTransformation.None
+        },
         keyboardOptions = KeyboardOptions(keyboardType = keyboardType),
         shape = RoundedCornerShape(14.dp),
         colors = OutlinedTextFieldDefaults.colors(

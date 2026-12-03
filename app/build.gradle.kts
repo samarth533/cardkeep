@@ -11,8 +11,9 @@ android {
         applicationId = "com.samarth.cardkeep"
         minSdk = 26
         targetSdk = 34
-        versionCode = 59
-        versionName = "7.1"
+        versionCode = 60
+        versionName = "1.0.0"
+        buildConfigField("boolean", "DEMO", "false")
     }
 
     buildTypes {
@@ -22,6 +23,15 @@ android {
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
             signingConfig = signingConfigs.getByName("debug")
+        }
+        // Screenshot/demo variant: separate app id, sample cards, screenshots allowed.
+        // Never used for real data.
+        create("demo") {
+            initWith(getByName("release"))
+            applicationIdSuffix = ".demo"
+            versionNameSuffix = "-demo"
+            buildConfigField("boolean", "DEMO", "true")
+            matchingFallbacks += listOf("release")
         }
     }
 
@@ -34,6 +44,7 @@ android {
     }
     buildFeatures {
         compose = true
+        buildConfig = true
     }
     composeOptions {
         kotlinCompilerExtensionVersion = "1.5.14"

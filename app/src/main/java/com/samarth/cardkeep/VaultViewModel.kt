@@ -34,7 +34,12 @@ class VaultViewModel(app: Application) : AndroidViewModel(app) {
         viewModelScope.launch {
             val (cache, config) = withContext(Dispatchers.IO) { store.loadCache() to store.loadConfig() }
             val source = withContext(Dispatchers.IO) { store.source() }
-            val local = withContext(Dispatchers.IO) { store.loadLocal() }
+            var local = withContext(Dispatchers.IO) { store.loadLocal() }
+            // Demo build only: fill the app with fake sample cards for screenshots.
+            if (BuildConfig.DEMO && local.isEmpty() && source == Source.LOCAL) {
+                local = demoCards()
+                withContext(Dispatchers.IO) { store.saveLocal(local) }
+            }
             state = state.copy(
                 loaded = true,
                 source = source,
@@ -148,4 +153,16 @@ class VaultViewModel(app: Application) : AndroidViewModel(app) {
             state = UiState(loaded = true)
         }
     }
+}
+
+/** Fake cards for the demo build (standard test numbers; dates placed around today). */
+private fun demoCards(): List<Card> {
+    val today = java.time.LocalDate.now().dayOfMonth
+    fun d(offset: Int) = (((today - 1 + offset) % 28 + 28) % 28 + 1).toString()
+    return listOf(
+        Card("Travel Rewards", "4111111111111111", "ALEX MORGAN", "08/29", "123", "4821", d(18), d(3), "Signature", "#0B1F5C"),
+        Card("Everyday Cashback", "5555555555554444", "ALEX MORGAN", "11/28", "456", "1907", d(4), d(22), "World", "#2E7D5B"),
+        Card("Platinum Edge", "378282246310005", "ALEX MORGAN", "03/30", "7890", "0051", d(12), d(6), "Platinum", "#1A1A1A"),
+        Card("Fuel Saver", "6521000000001234", "ALEX MORGAN", "05/27", "321", "7744", d(25), d(14), "Select", "#6A1B9A"),
+    )
 }

@@ -1,13 +1,13 @@
 <p align="center">
-  <img src="docs/hero.png" alt="CardKeep — use the right card at the right time" width="100%">
+  <img src="docs/hero.png" alt="CardKeep — smarter credit card management, with a built-in card vault" width="100%">
 </p>
 
 <h1 align="center">CardKeep</h1>
 
 <p align="center">
-  <b>Saves you from big, badly-timed expenses.</b><br>
-  CardKeep follows every credit card's billing cycle and tells you when a card's bill is about to generate —<br>
-  so you switch to another card and get the full interest-free period. Card details stay encrypted on your phone.
+  <b>Smarter credit card management, to plan your expenses.</b><br>
+  CardKeep follows every card's billing cycle — when each bill generates, when it's due, and which card to use next.<br>
+  Plus a built-in vault: card details encrypted on your phone, revealed only with your fingerprint.
 </p>
 
 <p align="center">
@@ -27,15 +27,18 @@
 
 ---
 
-## The problem
+## Why
 
-Every credit card has its own **billing cycle**. Put a big purchase on a card the day before its bill generates and you have to pay it back within a couple of weeks. Put the same purchase on a card whose bill *just* generated and you get up to ~45 interest-free days. With a few cards, nobody remembers which is which — and a missed due date means interest and late fees on top.
+With more than one credit card, each has its own **billing cycle** — a different bill date and a different due date. Planning a big purchase means knowing which card's bill is about to generate and which one has just started a new cycle, and nobody keeps that in their head. The card details themselves usually end up scattered across notes apps and screenshots.
 
 ## What CardKeep does
 
-- ⚠️ **Tells you which card *not* to use** — a card is flagged **Don't use** in the week before its bill generates, so you pick another card for big spends.
+**Plan your spending around billing cycles**
 - 📅 **Schedule** — every card's bill and payment dates in one place, sorted by what's due next and colour-coded: red within 3 days, yellow within 7, green after.
+- ⚠️ **Which card to use next** — a card is flagged **Don't use** in the week before its bill generates, so you put that next expense on another card.
 - 🔔 **Reminders** — notifications before each bill generates and before each payment is due, at a time you choose.
+
+**Plus: a secure card vault**
 - 🔐 **Card details, encrypted** — number, CVV, PIN and expiry are sealed with AES-256-GCM using a key held in the Android Keystore.
 - 👆 **Fingerprint to reveal** — details stay masked until you confirm it's you; **Unlock all** opens every card for 60 seconds.
 - 📴 **Offline-first, no tracking** — no account, no servers, no analytics.

@@ -103,7 +103,7 @@ flowchart TB
 | Copies the app's files | Gets ciphertext only — the key never leaves the Keystore |
 | Finds your backup file | Can't open it without your password |
 
-**Known limitations** (honest list — see [SECURITY.md](SECURITY.md)): the fingerprint check protects what the UI shows; the Keystore key itself is not yet bound to biometric authentication ([#tracking issue](https://github.com/samarth533/cardkeep/issues?q=is%3Aissue+label%3Asecurity)). With Google Sheet sync, anyone with your script URL *and* secret key can read that sheet. Banks generally advise against storing PINs — that field is optional.
+**Known limitations** (honest list — see [SECURITY.md](SECURITY.md)): the fingerprint check protects what the UI shows; the Keystore key itself is not yet bound to biometric authentication ([#1](https://github.com/samarth533/cardkeep/issues/1)). With Google Sheet sync, anyone with your script URL *and* secret key can read that sheet. Banks generally advise against storing PINs — that field is optional.
 
 ## How it works
 
@@ -195,11 +195,11 @@ The in-app **Setup guide** walks through the same steps.
 
 ## Roadmap
 
-- [ ] Bind the Keystore key to biometric authentication
-- [ ] Home-screen widget for the next payment due
-- [ ] Add due dates to the phone's calendar
-- [ ] Automatic encrypted backup to Google Drive
-- [ ] Translations
+- [ ] Bind the Keystore key to biometric authentication ([#1](https://github.com/samarth533/cardkeep/issues/1))
+- [ ] Home-screen widget for the next payment due ([#2](https://github.com/samarth533/cardkeep/issues/2))
+- [ ] Add due dates to the phone's calendar ([#3](https://github.com/samarth533/cardkeep/issues/3))
+- [ ] Automatic encrypted backup to Google Drive ([#6](https://github.com/samarth533/cardkeep/issues/6))
+- [ ] Translations ([#5](https://github.com/samarth533/cardkeep/issues/5))
 - [ ] Google Play / F-Droid listing
 
 Ideas and votes welcome in [Issues](https://github.com/samarth533/cardkeep/issues).

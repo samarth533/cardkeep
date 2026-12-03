@@ -1,0 +1,39 @@
+name: Bug report
+description: Something isn't working as expected
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "Thanks for reporting! Please never include real card numbers, CVVs, PINs or Google Sheet secrets. For security issues, use the private report described in SECURITY.md instead."
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: "1. Open Details\n2. Tap a card\n3. ..."
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: CardKeep version
+      description: Settings → bottom of the page
+      placeholder: "1.0.1"
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Phone and Android version
+      placeholder: "Pixel 8, Android 15"
+  - type: textarea
+    id: screens
+    attributes:
+      label: Screenshots or recordings
+      description: CardKeep blocks screenshots of the real app — the demo build (`./gradlew assembleDemo`) allows them.

@@ -1,12 +1,13 @@
 <p align="center">
-  <img src="docs/hero.png" alt="CardKeep — your cards, encrypted on your phone" width="100%">
+  <img src="docs/hero.png" alt="CardKeep — never miss a billing or payment date again" width="100%">
 </p>
 
 <h1 align="center">CardKeep</h1>
 
 <p align="center">
-  A private, offline-first Android wallet for your credit cards — encrypted on the device,<br>
-  revealed only with your fingerprint, and built to make sure you never miss a bill or payment date.
+  <b>Never miss a billing or payment date again.</b><br>
+  CardKeep tracks when each credit card's bill generates and when it's due — and keeps the card details<br>
+  encrypted on your phone, revealed only with your fingerprint.
 </p>
 
 <p align="center">
@@ -18,16 +19,25 @@
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-blue.svg"></a>
 </p>
 
+<p align="center">
+  <img src="docs/demo.gif" alt="CardKeep demo: schedule of due dates, revealing a card, Unlock all" width="300">
+</p>
+
+<p align="center">⭐ <b>If CardKeep is useful to you, star the repo</b> — it helps others find it.</p>
+
 ---
 
-## Why CardKeep
+## The problem
 
-Card numbers, CVVs, PINs and due dates usually end up in notes apps, screenshots or spreadsheets. CardKeep keeps them in one place that is **encrypted with a hardware-backed key**, **never leaves your phone** unless you export an encrypted backup, and **tells you when to pay — and when not to swipe**.
+With a few credit cards, every one has its own **statement (billing) date** and **payment due date**. Miss a due date and you pay interest and late fees. Swipe a card the day before its statement and you lose almost the whole interest-free period. Meanwhile the card details themselves end up scattered across notes apps and screenshots.
 
-- 🔐 **Encrypted at rest** — AES-256-GCM with a key generated and held inside the Android Keystore.
-- 👆 **Fingerprint to reveal** — numbers, CVV and PIN stay hidden until you confirm it's you.
-- 📅 **Schedule & reminders** — payments sorted by due date, notifications before bills and payments.
-- ⚠️ **"Don't use" warning** — flags a card in the week before its statement generates.
+## What CardKeep does
+
+- 📅 **Schedule** — every card sorted by its next payment, colour-coded: red within 3 days, yellow within 7, green after.
+- 🔔 **Reminders** — notifications before each payment due date and bill generation date, at a time you choose.
+- ⚠️ **"Don't use" warning** — flags a card in the week before its statement generates, so new spends land in the next cycle.
+- 🔐 **Card details, encrypted** — number, CVV, PIN and expiry are sealed with AES-256-GCM using a key held in the Android Keystore.
+- 👆 **Fingerprint to reveal** — details stay masked until you confirm it's you; **Unlock all** opens every card for 60 seconds.
 - 📴 **Offline-first, no tracking** — no account, no servers, no analytics.
 
 ## Screenshots
@@ -48,27 +58,26 @@ Card numbers, CVVs, PINs and due dates usually end up in notes apps, screenshots
 
 </details>
 
-<sub>Screenshots use fake sample cards (standard test numbers) from the `demo` build variant.</sub>
+<sub>Screenshots and demo use fake sample cards (standard test numbers) from the `demo` build variant.</sub>
 
 ## Download
 
-Grab the latest **`CardKeep-vX.Y.Z.apk`** from [Releases](https://github.com/samarth533/cardkeep/releases/latest) and open it on your phone (allow *Install unknown apps* for your browser or file manager when asked). Requires Android 8.0 or newer.
-
-> The APK is signed with a development key rather than a Play Store key, so Google Play Protect may ask you to confirm the install. You can also [build it yourself](#build-from-source).
+Grab the latest **`CardKeep-vX.Y.Z.apk`** from [Releases](https://github.com/samarth533/cardkeep/releases/latest) and open it on your phone (allow *Install unknown apps* for your browser or file manager when asked). Requires Android 8.0 or newer. Prefer to verify? Each release lists the APK's SHA-256, or you can [build it yourself](#build-from-source).
 
 ## Features
 
 | | |
 |---|---|
-| **Cards on the card** | Each card is drawn like the real thing — network, type, colour and a drawn EMV chip. Tap to reveal number, CVV and PIN in place; tap any value to copy it. |
+| **Due dates first** | Bill and payment days per card, the next payment at the top, and a countdown that changes colour as it gets close. |
+| **Reminders** | Pick how many days before (on the day, 1, 2, 3, 5 or 7) for payments and for bill generation, and the time of day. Survives reboots. |
+| **Cards on the card** | Each card is drawn like the real thing — network, type, colour and an EMV chip. Tap to reveal number, CVV and PIN in place; tap a value to copy it. |
 | **Two ways to add cards** | Type them into CardKeep (default), or keep them in your own **Google Sheet** synced through a small Apps Script ([`sheet/Code.gs`](sheet/Code.gs), sample sheet in [`sheet/`](sheet)). |
-| **Unlock all** | One fingerprint reveals every card for 60 seconds, with a countdown ring around the button; locks again automatically. |
-| **Schedule** | Upcoming payments sorted by due date — red within 3 days, yellow within 7, green otherwise. |
-| **Reminders** | Configurable notifications before payment due dates and bill generation dates, at a time you choose. |
 | **Backups** | Password-protected backup files (PBKDF2 + AES-GCM) saved anywhere via the system picker — including Google Drive — and restored the same way. |
 | **Polish** | Light/dark themes, frosted-glass navigation, snap-scrolling card carousel, haptic feedback, first-launch walkthrough. |
 
 ## Security model
+
+Card details are treated as secrets at every layer. Nothing is sent anywhere unless you choose Google Sheet sync or export a backup.
 
 ```mermaid
 flowchart TB
@@ -94,7 +103,7 @@ flowchart TB
 | Copies the app's files | Gets ciphertext only — the key never leaves the Keystore |
 | Finds your backup file | Can't open it without your password |
 
-**Known limitations.** The fingerprint check protects what the UI shows; the Keystore key itself is not bound to biometric authentication. If you use Google Sheet sync, anyone with your script URL *and* secret key can read that sheet.
+**Known limitations** (honest list — see [SECURITY.md](SECURITY.md)): the fingerprint check protects what the UI shows; the Keystore key itself is not yet bound to biometric authentication ([#tracking issue](https://github.com/samarth533/cardkeep/issues?q=is%3Aissue+label%3Asecurity)). With Google Sheet sync, anyone with your script URL *and* secret key can read that sheet. Banks generally advise against storing PINs — that field is optional.
 
 ## How it works
 
@@ -159,7 +168,7 @@ app/src/main/java/com/samarth/cardkeep/
 ├── PullToSync.kt        Custom pull-to-refresh
 └── Haptics.kt           Vibration primitives
 sheet/                   Apps Script + sample Google Sheet
-docs/                    Screenshots and banner
+docs/                    Screenshots, demo and banner
 ```
 
 ## Build from source
@@ -173,7 +182,7 @@ cd cardkeep
 adb install -r app/build/outputs/apk/release/app-release.apk
 ```
 
-`./gradlew assembleDemo` builds a separate `com.samarth.cardkeep.demo` app pre-filled with sample cards and with screenshots allowed — useful for trying the UI. Never put real data in it.
+Without a `keystore.properties` file, release builds are signed with your local debug key. `./gradlew assembleDemo` builds a separate `com.samarth.cardkeep.demo` app pre-filled with sample cards and with screenshots allowed — useful for trying the UI. Never put real data in it.
 
 ## Optional: sync from a Google Sheet
 
@@ -184,6 +193,21 @@ adb install -r app/build/outputs/apk/release/app-release.apk
 
 The in-app **Setup guide** walks through the same steps.
 
+## Roadmap
+
+- [ ] Bind the Keystore key to biometric authentication
+- [ ] Home-screen widget for the next payment due
+- [ ] Add due dates to the phone's calendar
+- [ ] Automatic encrypted backup to Google Drive
+- [ ] Translations
+- [ ] Google Play / F-Droid listing
+
+Ideas and votes welcome in [Issues](https://github.com/samarth533/cardkeep/issues).
+
+## Contributing
+
+Contributions are welcome — start with an issue labelled [`good first issue`](https://github.com/samarth533/cardkeep/labels/good%20first%20issue) and read [CONTRIBUTING.md](CONTRIBUTING.md). Found a security problem? Please report it privately as described in [SECURITY.md](SECURITY.md).
+
 ## Disclaimer
 
-CardKeep is a personal project, not affiliated with any bank or card network. Banks generally advise against writing down your PIN — store it at your own discretion. Provided as-is under the [MIT License](LICENSE).
+CardKeep is a personal project, not affiliated with any bank or card network. Store your PIN at your own discretion. Provided as-is under the [MIT License](LICENSE).

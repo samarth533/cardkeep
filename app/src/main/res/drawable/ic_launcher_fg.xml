@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <!-- back card -->
+    <path android:fillColor="#FFB9C6FF" android:pathData="M35,31h42a5,5 0,0 1,5 5v26a5,5 0,0 1,-5 5h-42a5,5 0,0 1,-5 -5v-26a5,5 0,0 1,5 -5z" />
+    <!-- front card -->
+    <path android:pathData="M31,39h42a5,5 0,0 1,5 5v26a5,5 0,0 1,-5 5h-42a5,5 0,0 1,-5 -5v-26a5,5 0,0 1,5 -5z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="26" android:startY="39" android:endX="78" android:endY="75"
+                android:startColor="#FF4C6BFF" android:endColor="#FF1A237E" />
+        </aapt:attr>
+    </path>
+    <!-- chip -->
+    <path android:fillColor="#FFE8C76A" android:pathData="M33,47h9a2,2 0,0 1,2 2v6a2,2 0,0 1,-2 2h-9a2,2 0,0 1,-2 -2v-6a2,2 0,0 1,2 -2z" />
+    <path android:fillColor="#66A07C1E" android:pathData="M31,51.5h13v1h-13zM37,47h1v10h-1z" />
+    <!-- number + name lines -->
+    <path android:fillColor="#FFFFFFFF" android:pathData="M32,62h8v2.4h-8zM43,62h8v2.4h-8zM54,62h8v2.4h-8zM65,62h8v2.4h-8z" />
+    <path android:fillColor="#99FFFFFF" android:pathData="M32,68h18v2h-18zM66,68h7v2h-7z" />
+</vector>

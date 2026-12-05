@@ -49,6 +49,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -73,19 +74,20 @@ fun OnboardingScreen(onFinish: (Source) -> Unit) {
     val askNotify = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { Reminders.schedule(ctx) }
     var remindersAsked by remember { mutableStateOf(false) }
     val last = pager.currentPage == 3
+    val buttonLabel = stringResource(if (last) R.string.onboarding_continue else R.string.onboarding_next)
 
     BackHandler(enabled = pager.currentPage > 0) { scope.launch { pager.animateScrollToPage(pager.currentPage - 1) } }
 
     Column(Modifier.fillMaxSize().background(pal.bg)) {
         // Fixed-height header: Skip fades out on the last slide but keeps its space, so nothing shifts.
         Row(Modifier.fillMaxWidth().height(48.dp + 18.dp).padding(start = 24.dp, end = 12.dp, top = 18.dp), verticalAlignment = Alignment.CenterVertically) {
-            Text("CardKeep", style = MaterialTheme.typography.headlineSmall, color = pal.accent, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
+            Text(stringResource(R.string.onboarding_brand), style = MaterialTheme.typography.headlineSmall, color = pal.accent, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
             val skipAlpha by animateFloatAsState(if (last) 0f else 1f, label = "skip")
             TextButton(
                 onClick = { scope.launch { pager.animateScrollToPage(3) } },
                 enabled = !last,
                 modifier = Modifier.alpha(skipAlpha),
-            ) { Text("Skip", color = TextDim) }
+            ) { Text(stringResource(R.string.onboarding_skip), color = TextDim) }
         }
         HorizontalPager(state = pager, modifier = Modifier.weight(1f)) { page ->
             Column(
@@ -96,43 +98,49 @@ fun OnboardingScreen(onFinish: (Source) -> Unit) {
                 when (page) {
                     0 -> {
                         CardStackArt()
-                        Slide("Your cards, in one safe place",
-                            "Card number, CVV, PIN, expiry and dates — kept encrypted on this phone, and they work offline.")
+                        Slide(stringResource(R.string.onboarding_cards_title),
+                            stringResource(R.string.onboarding_cards_body))
                     }
                     1 -> {
                         FingerprintArt()
-                        Slide("Only you can see the details",
-                            "Numbers stay hidden until you confirm with your fingerprint. Unlock all opens every card for 60 seconds, then locks again.")
+                        Slide(stringResource(R.string.onboarding_privacy_title),
+                            stringResource(R.string.onboarding_privacy_body))
                     }
                     2 -> {
                         ScheduleArt()
-                        Slide("Never miss a due date",
-                            "The Schedule shows what's due next. CardKeep reminds you before bills and payments, and warns you not to use a card just before its bill.")
+                        Slide(stringResource(R.string.onboarding_schedule_title),
+                            stringResource(R.string.onboarding_schedule_body))
                         if (Build.VERSION.SDK_INT >= 33 && !Reminders.hasPermission(ctx) && !remindersAsked) {
                             Spacer(Modifier.height(16.dp))
                             TextButton(onClick = { remindersAsked = true; askNotify.launch(Manifest.permission.POST_NOTIFICATIONS) }) {
                                 Icon(painterResource(R.drawable.sym_notifications_active), null, modifier = Modifier.size(18.dp))
                                 Spacer(Modifier.width(6.dp))
-                                Text("Turn on reminders", fontWeight = FontWeight.SemiBold)
+                                Text(stringResource(R.string.onboarding_turn_on_reminders), fontWeight = FontWeight.SemiBold)
                             }
                         }
                     }
                     else -> {
-                        Text("How do you want to add cards?", style = MaterialTheme.typography.headlineSmall,
+                        Text(stringResource(R.string.onboarding_add_cards_title), style = MaterialTheme.typography.headlineSmall,
                             fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
                         Spacer(Modifier.height(6.dp))
-                        Text("You can change this later in Settings.", style = MaterialTheme.typography.bodyMedium, color = TextDim)
+                        Text(stringResource(R.string.onboarding_add_cards_body), style = MaterialTheme.typography.bodyMedium, color = TextDim)
                         Spacer(Modifier.height(20.dp))
                         ChoiceCard(
-                            R.drawable.sym_smartphone, "Add them in CardKeep", "Recommended",
-                            "Type each card in once. Encrypted on this phone, with password-protected backups.",
+                            R.drawable.sym_smartphone,
+                            stringResource(R.string.onboarding_local_title),
+                            stringResource(R.string.onboarding_local_tag),
+                            stringResource(R.string.onboarding_local_body),
                             choice == Source.LOCAL,
+                            true,
                         ) { choice = Source.LOCAL }
                         Spacer(Modifier.height(10.dp))
                         ChoiceCard(
-                            R.drawable.sym_table_chart, "Sync from a Google Sheet", "Advanced",
-                            "Keep cards in your own spreadsheet. One-time script setup, guided step by step.",
+                            R.drawable.sym_table_chart,
+                            stringResource(R.string.onboarding_sheet_title),
+                            stringResource(R.string.onboarding_sheet_tag),
+                            stringResource(R.string.onboarding_sheet_body),
                             choice == Source.SHEET,
+                            false,
                         ) { choice = Source.SHEET }
                     }
                 }
@@ -156,7 +164,7 @@ fun OnboardingScreen(onFinish: (Source) -> Unit) {
                 shape = RoundedCornerShape(percent = 50), modifier = Modifier.height(48.dp),
             ) {
                 Text(
-                    if (last) "Continue" else "Next",
+                    buttonLabel,
                     fontWeight = FontWeight.SemiBold,
                 )
             }
@@ -173,11 +181,18 @@ private fun Slide(title: String, body: String) {
 }
 
 @Composable
-private fun ChoiceCard(icon: Int, title: String, tag: String, body: String, selected: Boolean, onClick: () -> Unit) {
+private fun ChoiceCard(
+    icon: Int,
+    title: String,
+    tag: String,
+    body: String,
+    selected: Boolean,
+    recommended: Boolean,
+    onClick: () -> Unit,
+) {
     val pal = LocalPalette.current
     val border by animateColorAsState(if (selected) pal.accent else pal.text.copy(alpha = 0.08f), label = "choice")
     val bg by animateColorAsState(if (selected) pal.accent.copy(alpha = 0.06f) else Color.Transparent, label = "choiceBg")
-    val recommended = tag == "Recommended"
     // Icon + title/tag + radio on top; the description gets the card's full width below.
     Column(
         Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(Surface1).background(bg)
@@ -218,7 +233,7 @@ private fun CardStackArt() {
                     .clip(RoundedCornerShape(16.dp)).background(Brush.linearGradient(cardGradients[g])).padding(16.dp)
             ) {
                 EmvChip(Modifier.width(34.dp).height(25.dp))
-                Text("••••  4402", color = Color.White, fontSize = 15.sp, modifier = Modifier.align(Alignment.BottomStart))
+                Text(stringResource(R.string.onboarding_sample_card_number), color = Color.White, fontSize = 15.sp, modifier = Modifier.align(Alignment.BottomStart))
             }
         }
     }
@@ -241,9 +256,9 @@ private fun ScheduleArt() {
     val pal = LocalPalette.current
     Column(Modifier.width(270.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         listOf(
-            Triple(cardGradients[0], "Due in 2 days", pal.danger),
-            Triple(cardGradients[1], "Due in 6 days", pal.warn),
-            Triple(cardGradients[2], "Due in 18 days", pal.ok),
+            Triple(cardGradients[0], stringResource(R.string.onboarding_due_in_days, 2), pal.danger),
+            Triple(cardGradients[1], stringResource(R.string.onboarding_due_in_days, 6), pal.warn),
+            Triple(cardGradients[2], stringResource(R.string.onboarding_due_in_days, 18), pal.ok),
         ).forEachIndexed { i, (g, due, c) ->
             Row(
                 Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(Surface1).padding(12.dp),
@@ -255,7 +270,7 @@ private fun ScheduleArt() {
                     Box(Modifier.width(80.dp).height(8.dp).clip(RoundedCornerShape(50)).background(pal.text.copy(alpha = 0.18f)))
                     if (i == 0) {
                         Spacer(Modifier.height(6.dp))
-                        Text("Don't use", fontSize = 10.sp, color = pal.warn, fontWeight = FontWeight.Bold)
+                        Text(stringResource(R.string.onboarding_dont_use), fontSize = 10.sp, color = pal.warn, fontWeight = FontWeight.Bold)
                     }
                 }
                 Text(due, fontSize = 11.sp, color = c, fontWeight = FontWeight.SemiBold,

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="onboarding_brand">CardKeep</string>
+    <string name="onboarding_skip">Skip</string>
+    <string name="onboarding_cards_title">Your cards, in one safe place</string>
+    <string name="onboarding_cards_body">Card number, CVV, PIN, expiry and dates — kept encrypted on this phone, and they work offline.</string>
+    <string name="onboarding_privacy_title">Only you can see the details</string>
+    <string name="onboarding_privacy_body">Numbers stay hidden until you confirm with your fingerprint. Unlock all opens every card for 60 seconds, then locks again.</string>
+    <string name="onboarding_schedule_title">Never miss a due date</string>
+    <string name="onboarding_schedule_body">The Schedule shows what\'s due next. CardKeep reminds you before bills and payments, and warns you not to use a card just before its bill.</string>
+    <string name="onboarding_turn_on_reminders">Turn on reminders</string>
+    <string name="onboarding_add_cards_title">How do you want to add cards?</string>
+    <string name="onboarding_add_cards_body">You can change this later in Settings.</string>
+    <string name="onboarding_local_title">Add them in CardKeep</string>
+    <string name="onboarding_local_tag">Recommended</string>
+    <string name="onboarding_local_body">Type each card in once. Encrypted on this phone, with password-protected backups.</string>
+    <string name="onboarding_sheet_title">Sync from a Google Sheet</string>
+    <string name="onboarding_sheet_tag">Advanced</string>
+    <string name="onboarding_sheet_body">Keep cards in your own spreadsheet. One-time script setup, guided step by step.</string>
+    <string name="onboarding_continue">Continue</string>
+    <string name="onboarding_next">Next</string>
+    <string name="onboarding_due_in_days">Due in %1$d days</string>
+    <string name="onboarding_dont_use">Don\'t use</string>
+    <string name="onboarding_sample_card_number" translatable="false">••••  4402</string>
+</resources>
